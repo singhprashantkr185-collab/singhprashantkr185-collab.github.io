@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: Page Title & SEO Meta -->
+  <title>Prashant Kumar Singh | Full-Stack Developer &amp; CSE Undergraduate</title>
+  <meta name="description" content="Personal portfolio of Prashant Kumar Singh — B.Tech CSE Undergraduate at Government Engineering College, Sheikhpura. Full-Stack Web Developer & Python Automation Enthusiast." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF CDN for direct, functional client-side PDF binary generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // CUSTOMIZE: Theme colors & fonts configuration
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              navy: '#0b1120',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
+
+  <!-- =====================================================================
+       STICKY GLASSMORPHISM NAVBAR
+       CUSTOMIZE: Update brand initials or navigation links below
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-[#0b1120]/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          PKS
+        </span>
+        <span class="font-semibold tracking-tight text-slate-900 dark:text-white text-sm sm:text-base">
+          Prashant<span class="text-cyan-500">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">Experience &amp; Hackathons</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">Certifications</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/80">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION
+         CUSTOMIZE: Update Name, Role, Bio, Location, and Resume/Social URLs
+    ====================================================================== -->
+    <section id="hero" class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <!-- Subtle Ambient Background Glow -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[24rem] rounded-full bg-gradient-to-tr from-cyan-500/15 via-emerald-500/10 to-transparent blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Open to Software Development Internships • Sheikhpura, Bihar, India
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Hi, I’m <span class="bg-gradient-to-r from-cyan-500 to-emerald-400 bg-clip-text text-transparent">Prashant Kumar Singh</span>
+          </h1>
+
+          <p class="mt-4 text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
+            Computer Science &amp; Engineering Undergraduate | Full-Stack Developer &amp; Python Automation Enthusiast
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            B.Tech CSE student (2024–2028) at <span class="text-slate-900 dark:text-slate-200 font-medium">Government Engineering College, Sheikhpura</span> (CGPA: <span class="font-mono font-semibold text-cyan-600 dark:text-cyan-400">7.94/10.0</span>). Passionate about building end-to-end civic-tech platforms, scalable REST APIs with FastAPI &amp; React, and practical Python automation tools.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+              <span>Explore Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <!-- CUSTOMIZE: PDF Resume / CV Download & Print Action -->
+            <button type="button" onclick="downloadResumePDF()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Download Resume (PDF)</span>
+            </button>
+          </div>
+
+          <!-- Quick Social & Contact Icon Links -->
+          <div class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-5 text-sm text-slate-600 dark:text-slate-400">
+            <!-- CUSTOMIZE: GitHub URL -->
+            <a href="https://github.com/singhprashantkr185-collab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- CUSTOMIZE: LinkedIn URL -->
+            <a href="https://www.linkedin.com/in/prashant-kumar-singh-6b0268330" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- CUSTOMIZE: Email Quick Copy -->
+            <button type="button" onclick="copyEmail('sprashantkumar929@gmail.com')" class="inline-flex items-center gap-2 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>sprashantkumar929@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABOUT & EDUCATION SECTION
+         CUSTOMIZE: Update CGPA, semester status, or current goals
+    ====================================================================== -->
+    <section id="about" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">01 // Background</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">About &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Education Card -->
+          <div class="lg:col-span-7 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-medium mb-2">
+                  2024 – 2028
+                </span>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                  B.Tech in Computer Science &amp; Engineering
+                </h3>
+                <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">
+                  Government Engineering College, Sheikhpura, Bihar
+                </p>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right">
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">Current CGPA</div>
+                <div class="text-lg font-bold font-mono text-cyan-600 dark:text-cyan-400">7.94 / 10.0</div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">
+              Completed 4th Semester with a strong academic foundation in core computer science principles and practical full-stack software engineering.
+            </p>
+
+            <div class="mt-5 pt-5 border-t border-slate-200/80 dark:border-slate-800">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Relevant Coursework</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Data Structures &amp; Algorithms</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Object-Oriented Programming (Java)</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Programming for Problem Solving</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Database Management Systems</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">Operating Systems</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Focus & Engineering Mindset Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                Current Focus &amp; Goals
+              </h3>
+              <ul class="mt-4 space-y-3.5 text-sm text-slate-600 dark:text-slate-400">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 text-cyan-500 font-mono font-bold">01</span>
+                  <span><strong class="text-slate-800 dark:text-slate-200">Full-Stack Web Engineering:</strong> Architecting clean, role-based REST APIs with FastAPI, PostgreSQL, and responsive React + TypeScript interfaces.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 text-emerald-500 font-mono font-bold">02</span>
+                  <span><strong class="text-slate-800 dark:text-slate-200">DSA Mastery:</strong> Consistently solving algorithmic and data structure problems to build efficient, production-grade logic.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 text-cyan-500 font-mono font-bold">03</span>
+                  <span><strong class="text-slate-800 dark:text-slate-200">GATE CSE Preparation:</strong> Deepening core theoretical foundations in algorithms, OS, DBMS, and computer networks alongside internship readiness.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>Location: Sheikhpura, Bihar</span>
+              <span class="text-emerald-600 dark:text-emerald-400">Batch of 2028</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNICAL SKILLS SECTION
+         CUSTOMIZE: Add or remove skill badges inside each category card
+    ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">02 // Stack</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Category 1: Programming Languages -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-cyan-500/40 transition-colors">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono text-xs">&lt;/&gt;</span>
+              Programming Languages
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Python</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Java</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">PHP</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">TypeScript</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">JavaScript (ES6+)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">HTML5</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">CSS3</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Frameworks & Libraries -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-emerald-500/40 transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">{ }</span>
+                Frameworks &amp; Libraries
+              </h3>
+              <span class="text-[11px] font-mono text-slate-400">Click to inspect</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="showSkillUsage('FastAPI', 'High-performance Python REST API framework used in JanSetu for role-based endpoints, validation, and OpenAPI docs.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">FastAPI</button>
+              <button type="button" onclick="showSkillUsage('React', 'Component-based UI library used to build interactive dashboards and role-specific workflows in JanSetu.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">React</button>
+              <button type="button" onclick="showSkillUsage('Tailwind CSS', 'Utility-first CSS framework used across JanSetu and this responsive portfolio for clean dark/light UI systems.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">Tailwind CSS</button>
+              <button type="button" onclick="showSkillUsage('SQLAlchemy', 'Python ORM used in JanSetu to model 30+ relational PostgreSQL tables, status history, and audit trails.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">SQLAlchemy</button>
+              <button type="button" onclick="showSkillUsage('Requests', 'Python HTTP client library used for API integration and automated web data retrieval.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">Requests</button>
+              <button type="button" onclick="showSkillUsage('BeautifulSoup', 'HTML/XML parsing library used in Python automation scripts for structured web data extraction.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">BeautifulSoup</button>
+              <button type="button" onclick="showSkillUsage('Tkinter', 'Standard Python GUI toolkit used for building lightweight desktop utility interfaces.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">Tkinter</button>
+              <button type="button" onclick="showSkillUsage('Cryptography (Fernet)', 'Symmetric authenticated encryption library used for securing local files and sensitive payloads in Python.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">Cryptography (Fernet)</button>
+              <button type="button" onclick="showSkillUsage('python-docx', 'Python library used for programmatic Word document parsing and automated report generation.')" class="skill-chip px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 hover:bg-emerald-500/15 hover:text-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">python-docx</button>
+            </div>
+            <div id="skill-detail-box" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-slate-700 dark:text-slate-200">
+              <span id="skill-detail-title" class="font-mono font-bold text-emerald-700 dark:text-emerald-300"></span>:
+              <span id="skill-detail-desc"></span>
+            </div>
+          </div>
+
+          <!-- Category 3: Databases & Tools -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-cyan-500/40 transition-colors">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono text-xs">DB</span>
+              Databases &amp; Tools
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">PostgreSQL</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">MySQL</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Git</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">GitHub</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Vite</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">REST APIs</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">JWT Authentication</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Core Concepts -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-emerald-500/40 transition-colors">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">CS</span>
+              Core Concepts
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Data Structures &amp; Algorithms (DSA)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Object-Oriented Programming (OOP)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Role-Based Access Control (RBAC)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Web Scraping</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Responsive Web Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FEATURED PROJECTS SECTION (Interactive Filter + Project Detail Modal)
+         CUSTOMIZE: Edit project data easily in the `PROJECTS_DATA` array in <script>
+    ====================================================================== -->
+    <section id="projects" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">03 // Portfolio</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Featured Projects</h2>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-white shadow-sm transition-all">
+              All Projects
+            </button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              Full-Stack Web
+            </button>
+            <button type="button" data-filter="civic-health" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              Civic &amp; Health Tech
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Projects Grid Container -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered automatically from PROJECTS_DATA in JS for effortless maintenance -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCE & HACKATHONS TIMELINE
+         CUSTOMIZE: Add new internships, hackathons, or leadership entries here
+    ====================================================================== -->
+    <section id="experience" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">04 // Journey</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Experience &amp; Hackathons</h2>
+        </div>
+
+        <div class="relative border-l-2 border-slate-300 dark:border-slate-700 ml-3 sm:ml-4 space-y-8">
+          <!-- Item 1: Tejas India Hackathon 2026 -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-[#0b1120]"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tejas India Hackathon 2026 — Team Tech Solutions</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-medium">2026</span>
+              </div>
+              <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">Civic-Tech Software Engineering</p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Built and presented <strong>JanSetu</strong>, an end-to-end civic problem-to-resolution platform with Team Tech Solutions. Engineered a 9-stage lifecycle connecting Citizens, JS Field Members, Government Officials, Contractors, and Admins with FastAPI, React, TypeScript, and PostgreSQL.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Smart India Hackathon (SIH) 2026 -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-[#0b1120]"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Smart India Hackathon (SIH) 2026 — Team Medi Saarthi</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-medium">Sep 2026</span>
+              </div>
+              <p class="text-sm font-medium text-cyan-600 dark:text-cyan-400 mt-0.5">Healthcare Kiosk Architecture &amp; Pitch</p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Designed and pitched <strong>Medi Saarthi</strong>, an accessible public health kiosk system addressing a Ministry of Ayush problem statement, featuring streamlined ABHA (Ayushman Bharat Health Account) patient onboarding workflows.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: SkillDarpan Internship -->
+          <div class="relative pl-7 sm:pl-9">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-slate-50 dark:ring-[#0b1120]"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Front-End Development Trainee &amp; Intern</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium">Dec 2025 – Jan 2026</span>
+              </div>
+              <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-0.5">SkillDarpan | Bihar, India</p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Completed an intensive offline training and internship program focused on responsive frontend web development. Built structured, interactive web interfaces using HTML5, CSS3, and JavaScript, earning a verified internship completion certificate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VERIFIED CERTIFICATIONS SECTION (Filterable by Issuer)
+         CUSTOMIZE: Update or add certificates in `CERTIFICATIONS_DATA` in <script>
+    ====================================================================== -->
+    <section id="certifications" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">05 // Credentials</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Verified Certifications</h2>
+          </div>
+
+          <!-- Issuer Filter Pills -->
+          <div id="cert-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-cert-filter="all" class="cert-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-white shadow-sm transition-all">
+              All (7)
+            </button>
+            <button type="button" data-cert-filter="iit-bombay" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              IIT Bombay Spoken Tutorial
+            </button>
+            <button type="button" data-cert-filter="nptel-cloud" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+              NPTEL &amp; Google Cloud
+            </button>
+          </div>
+        </div>
+
+        <div id="certifications-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically from CERTIFICATIONS_DATA in JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT SECTION
+         CUSTOMIZE: Add phone number or adjust contact form fields below
+    ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">06 // Connect</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Get In Touch</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+            Looking for a motivated Software Development Intern skilled in Python, FastAPI, React, TypeScript, and Java? Feel free to reach out directly or send a message below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Details Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Email Address</span>
+                <div class="mt-1.5 flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
+                  <a href="mailto:sprashantkumar929@gmail.com" class="text-sm font-mono font-medium text-slate-800 dark:text-slate-200 truncate hover:text-cyan-500">
+                    sprashantkumar929@gmail.com
+                  </a>
+                  <button type="button" onclick="copyEmail('sprashantkumar929@gmail.com')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-semibold transition-colors">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- CUSTOMIZE: Uncomment and add phone number if desired
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</span>
+                <p class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">+91-XXXXXXXXXX</p>
+              </div>
+              -->
+
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</span>
+                <p class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">Sheikhpura, Bihar, India</p>
+              </div>
+
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Profiles &amp; Resume</span>
+                <div class="mt-2.5 flex flex-wrap gap-2.5">
+                  <a href="https://github.com/singhprashantkr185-collab" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors">
+                    GitHub ↗
+                  </a>
+                  <a href="https://www.linkedin.com/in/prashant-kumar-singh-6b0268330" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors">
+                    LinkedIn ↗
+                  </a>
+                  <button type="button" onclick="downloadResumePDF()" class="px-3.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-xs font-semibold text-cyan-700 dark:text-cyan-300 transition-colors">
+                    Resume (PDF) ↓
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              Typically responds within 24 hours.
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form (Mailto Launcher) -->
+          <form id="contact-form" class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Name</label>
+                <input id="sender-name" type="text" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Email</label>
+                <input id="sender-email" type="email" required placeholder="recruiter@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-subject" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Subject</label>
+              <input id="sender-subject" type="text" required placeholder="Software Development Internship Opportunity" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+              <textarea id="sender-message" rows="4" required placeholder="Hi Prashant, we reviewed your JanSetu project and would love to connect..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-semibold text-sm shadow-md shadow-cyan-500/20 transition-all">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </button>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Opens your default mail client with pre-filled details</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="current-year"></span> Prashant Kumar Singh. Built with clean HTML, Tailwind CSS &amp; JavaScript.</p>
+      <p class="font-mono">B.Tech CSE • GEC Sheikhpura</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ====================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-xl border border-slate-700" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-medium mb-2"></div>
+      <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white pr-8"></h3>
+      <p id="modal-context" class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-1"></p>
+
+      <p id="modal-description" class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <div class="mt-5">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Key Highlights &amp; Architecture</h4>
+        <ul id="modal-highlights" class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5"></ul>
+      </div>
+
+      <div class="mt-6">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Tech Stack</h4>
+        <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modal-actions" class="mt-7 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DATA & INTERACTIVITY
+       CUSTOMIZE: Edit `PROJECTS_DATA` or `CERTIFICATIONS_DATA` arrays below
+       to add new projects or credentials effortlessly!
+  ====================================================================== -->
+  <script>
+    // 1. PROJECTS DATA ARRAY
+    const PROJECTS_DATA = [
+      {
+        id: 'jansetu',
+        title: 'JanSetu – End-to-End Civic Problem-to-Resolution Platform',
+        context: 'Tejas India Hackathon 2026 • Team Tech Solutions',
+        categories: ['fullstack', 'civic-health'],
+        badge: 'Flagship Full-Stack • Civic-Tech',
+        summary: 'Complete 9-stage civic problem lifecycle platform connecting Citizens, JS Field Members, Government Officials, Contractors, and Admins (Report → Verify → Route → Assess → Decide → Solve → Track → Verify → Close).',
+        highlights: [
+          'Architected a 9-stage backend state-transition lifecycle managing complaints from initial GPS-tagged camera capture through resolution and citizen sign-off.',
+          'Implemented Role-Based Access Control (RBAC) across 5 distinct user roles (CITIZEN, JS_MEMBER, GOVERNMENT_OFFICIAL, CONTRACTOR, ADMIN) using JWT authentication.',
+          'Built duplicate detection, community confirmation workflows, configurable SLA/escalation rules, contractor bidding management, and immutable audit logging.',
+          'Designed with FastAPI, SQLAlchemy, and PostgreSQL on the backend paired with a responsive React, TypeScript, and Tailwind CSS frontend.'
+        ],
+        stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'SQLAlchemy', 'JWT'],
+        repoUrl: 'https://github.com/Manish-Kant-Verma/JanSetu-1.0'
+      },
+      {
+        id: 'medi-saarthi',
+        title: 'Medi Saarthi – Public Health Kiosk System',
+        context: 'Smart India Hackathon (SIH) 2026 • Team Medi Saarthi',
+        categories: ['civic-health'],
+        badge: 'Healthcare Tech • SIH 2026',
+        summary: 'Accessible public health kiosk system targeting a Ministry of Ayush problem statement to streamline rural and urban patient onboarding and healthcare navigation.',
+        highlights: [
+          'Designed intuitive, touch-friendly kiosk user flows tailored for first-time digital healthcare users.',
+          'Integrated ABHA (Ayushman Bharat Health Account) login workflows for seamless patient identification and health record access.',
+          'Presented architecture and user journey in Smart India Hackathon (SIH) 2026 institutional/team pitch rounds.'
+        ],
+        stack: ['Frontend Web Stack', 'ABHA Integration', 'UX Workflow Design', 'Responsive UI'],
+        repoUrl: 'https://github.com/singhprashantkr185-collab'
+      },
+      {
+        id: 'portfolio-template',
+        title: 'Personal Portfolio Architecture',
+        context: 'Open Web Project • 2026',
+        categories: ['fullstack'],
+        badge: 'Web Engineering • UI/UX',
+        summary: 'Lightweight, responsive single-file portfolio architecture engineered for zero-dependency deployment, instant browser rendering, and effortless customization.',
+        highlights: [
+          'Structured semantic HTML5, Tailwind CSS utility tokens, and modular JavaScript data arrays so new projects and certificates can be added in seconds.',
+          'Features dark/light theme persistence, category filtering, accessible modal dialogs, and clipboard utilities.'
+        ],
+        stack: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript (ES6+)'],
+        repoUrl: 'https://github.com/singhprashantkr185-collab'
+      }
+    ];
+
+    // 2. CERTIFICATIONS DATA ARRAY (CUSTOMIZE: Swap `url` with direct Drive PDF link anytime)
+    const CERTIFICATIONS_DATA = [
+      {
+        title: 'Python for Automation Training',
+        issuer: 'Spoken Tutorial, IIT Bombay',
+        group: 'iit-bombay',
+        score: 'Score: 98.00%',
+        date: 'Dec 2026',
+        certId: '4067605IHO',
+        url: 'https://spoken-tutorial.org/software-training/test/verify-test-certificate/'
+      },
+      {
+        title: 'CSS Training',
+        issuer: 'Spoken Tutorial, IIT Bombay',
+        group: 'iit-bombay',
+        score: 'Score: 97.50%',
+        date: 'May 2026',
+        certId: '406760506P',
+        url: 'https://spoken-tutorial.org/software-training/test/verify-test-certificate/'
+      },
+      {
+        title: 'Python 3.4.3 Training',
+        issuer: 'Spoken Tutorial, IIT Bombay',
+        group: 'iit-bombay',
+        score: 'Score: 90.00%',
+        date: 'Dec 2025',
+        certId: '4067605AML',
+        url: 'https://spoken-tutorial.org/software-training/test/verify-test-certificate/'
+      },
+      {
+        title: 'Java Training',
+        issuer: 'Spoken Tutorial, IIT Bombay',
+        group: 'iit-bombay',
+        score: 'Score: 87.50%',
+        date: 'May 2026',
+        certId: '4067605H8X',
+        url: 'https://spoken-tutorial.org/software-training/test/verify-test-certificate/'
+      },
+      {
+        title: 'PHP and MySQL Training',
+        issuer: 'Spoken Tutorial, IIT Bombay',
+        group: 'iit-bombay',
+        score: 'Score: 87.50%',
+        date: 'Dec 2026',
+        certId: '4067605VYY',
+        url: 'https://spoken-tutorial.org/software-training/test/verify-test-certificate/'
+      },
+      {
+        title: 'Soft Skills (Elite Certification, 12-Week Course)',
+        issuer: 'NPTEL, IIT Roorkee',
+        group: 'nptel-cloud',
+        score: 'Elite • 82%',
+        date: 'Jul–Oct 2026',
+        certId: 'NPTEL26HS193S262002429',
+        url: 'https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26HS193S262002429'
+      },
+      {
+        title: 'Introduction to Generative AI Studio',
+        issuer: 'Simplilearn SkillUp (Powered by Google Cloud)',
+        group: 'nptel-cloud',
+        score: 'Verified Completion',
+        date: 'Dec 2025',
+        certId: '9621301',
+        url: 'https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI0Nzc2IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvOTYyMTMwMV85OTQzODUzNDE3NjY0MDc2OTIzMi5wbmciLCJ1c2VybmFtZSI6IlByYXNoYW50IEt1bWFyIFNpbmdoIn0'
+      }
+    ];
+
+    // 3. RENDER PROJECTS
+    const projectsGrid = document.getElementById('projects-grid');
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? PROJECTS_DATA
+        : PROJECTS_DATA.filter(p => p.categories.includes(filter));
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-medium">
+                ${project.badge}
+              </span>
+              <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View ${project.title} repository" class="p-2 rounded-lg text-slate-500 hover:text-cyan-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1">${project.context}</p>
+
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${project.summary}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${project.stack.map(tech => `
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  ${tech}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <button type="button" onclick="openProjectModal('${project.id}')" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+                <span>View Architecture &amp; Details</span>
+                <span>→</span>
+              </button>
+              <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white">
+                Source Code ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. RENDER CERTIFICATIONS
+    const certsGrid = document.getElementById('certifications-grid');
+    function renderCertifications(filter = 'all') {
+      const filtered = filter === 'all'
+        ? CERTIFICATIONS_DATA
+        : CERTIFICATIONS_DATA.filter(c => c.group === filter);
+
+      certsGrid.innerHTML = filtered.map(cert => `
+        <div class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold">
+                ${cert.score}
+              </span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${cert.date}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
+              <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                ${cert.title}
+              </a>
+            </h3>
+            <p class="mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+              ${cert.issuer}
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate" title="Certificate ID: ${cert.certId}">
+              ID: ${cert.certId}
+            </span>
+            <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+              <span>Verify Certificate</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 5. FILTER TAB EVENT LISTENERS
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-cyan-500', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        btn.classList.add('bg-cyan-500', 'text-white', 'shadow-sm');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll('.cert-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cert-filter-btn').forEach(b => {
+          b.classList.remove('bg-cyan-500', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        btn.classList.add('bg-cyan-500', 'text-white', 'shadow-sm');
+        renderCertifications(btn.dataset.certFilter);
+      });
+    });
+
+    // 6. PROJECT MODAL LOGIC
+    const modal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-badge').textContent = project.badge;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-context').textContent = project.context;
+      document.getElementById('modal-description').textContent = project.summary;
+
+      document.getElementById('modal-highlights').innerHTML = project.highlights
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      document.getElementById('modal-stack').innerHTML = project.stack
+        .map(tech => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${tech}</span>`)
+        .join('');
+
+      document.getElementById('modal-actions').innerHTML = `
+        <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity">
+          <span>View Repository on GitHub ↗</span>
+        </a>
+        <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          Close
+        </button>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // 7. THEME TOGGLE (Dark / Light Mode with localStorage persistence)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    try {
+      const savedTheme = localStorage.getItem('pks-portfolio-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+    } catch (err) {}
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('pks-portfolio-theme', isDark ? 'dark' : 'light');
+      } catch (err) {}
+    });
+
+    // 8. MOBILE NAVIGATION MENU
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 9. TOAST & COPY EMAIL HELPER (Using execCommand fallback for iFrame safety)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyEmail(email) {
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied email: ' + email);
+      } catch (err) {
+        showToast('Email: ' + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 10. INTERACTIVE SKILL DETAIL & CONTACT FORM HANDLERS
+    window.showSkillUsage = function showSkillUsage(name, description) {
+      const box = document.getElementById('skill-detail-box');
+      document.getElementById('skill-detail-title').textContent = name;
+      document.getElementById('skill-detail-desc').textContent = description;
+      box.classList.remove('hidden');
+    };
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const email = document.getElementById('sender-email').value.trim();
+        const subject = document.getElementById('sender-subject').value.trim();
+        const message = document.getElementById('sender-message').value.trim();
+
+        const body = `Hi Prashant,\n\n${message}\n\nFrom: ${name} (${email})`;
+        const mailtoUrl = `mailto:sprashantkumar929@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening email client for ' + name + '...');
+        window.location.href = mailtoUrl;
+      });
+    }
+
+    // Smooth anchor navigation inside sandboxed iframes
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href').slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // 11. REAL CLIENT-SIDE PDF BINARY GENERATOR & DOWNLOADER (jsPDF + Blob Download)
+    window.downloadResumePDF = function downloadResumePDF() {
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          throw new Error('PDF library still loading');
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        const marginX = 16;
+        const maxWidth = 210 - marginX * 2;
+        let y = 16;
+
+        function ensureSpace(needed = 10) {
+          if (y + needed > 282) {
+            doc.addPage();
+            y = 16;
+          }
+        }
+
+        function addSectionHeading(title) {
+          ensureSpace(12);
+          y += 3;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.setTextColor(15, 41, 66);
+          doc.text(title.toUpperCase(), marginX, y);
+          y += 1.5;
+          doc.setDrawColor(203, 213, 225);
+          doc.setLineWidth(0.35);
+          doc.line(marginX, y, 210 - marginX, y);
+          y += 4.5;
+        }
+
+        function addWrappedText(text, fontSize = 9.5, style = 'normal', color = [30, 41, 59], indent = 0) {
+          doc.setFont('helvetica', style);
+          doc.setFontSize(fontSize);
+          doc.setTextColor(color[0], color[1], color[2]);
+          const lines = doc.splitTextToSize(text, maxWidth - indent);
+          ensureSpace(lines.length * 4.3);
+          doc.text(lines, marginX + indent, y);
+          y += lines.length * 4.3;
+        }
+
+        function addEntryHeader(title, rightText) {
+          ensureSpace(8);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.8);
+          doc.setTextColor(15, 23, 42);
+          doc.text(title, marginX, y);
+          if (rightText) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(71, 85, 105);
+            doc.text(rightText, 210 - marginX, y, { align: 'right' });
+          }
+          y += 4.3;
+        }
+
+        function addBullet(text) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.3);
+          doc.setTextColor(30, 41, 59);
+          const lines = doc.splitTextToSize(text, maxWidth - 5);
+          ensureSpace(lines.length * 4.2);
+          doc.text('•', marginX + 1, y);
+          doc.text(lines, marginX + 5, y);
+          y += lines.length * 4.2 + 0.5;
+        }
+
+        // Header
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(17);
+        doc.setTextColor(15, 41, 66);
+        doc.text('PRASHANT KUMAR SINGH', marginX, y);
+        y += 5.5;
+
+        addWrappedText('Sheikhpura, Bihar, India  |  sprashantkumar929@gmail.com', 9.2, 'normal', [51, 65, 85]);
+        addWrappedText('GitHub: github.com/singhprashantkr185-collab  |  LinkedIn: linkedin.com/in/prashant-kumar-singh-6b0268330', 9, 'normal', [29, 78, 216]);
+        y += 1;
+        doc.setDrawColor(15, 41, 66);
+        doc.setLineWidth(0.7);
+        doc.line(marginX, y, 210 - marginX, y);
+        y += 4;
+
+        // Objective
+        addSectionHeading('Objective');
+        addWrappedText('Computer Science and Engineering undergraduate (2024–2028) seeking a Software Development Internship to build scalable full-stack web applications, REST APIs, and automation tools using Python, React, TypeScript, and Java.');
+
+        // Education
+        addSectionHeading('Education');
+        addEntryHeader('Bachelor of Technology (B.Tech) in Computer Science and Engineering', '2024 – 2028');
+        addWrappedText('Government Engineering College, Sheikhpura, Bihar', 9.3, 'italic', [71, 85, 105]);
+        addBullet('Current CGPA: 7.94 / 10.0 (Completed 4th Semester)');
+        addBullet('Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming (Java), DBMS, Operating Systems');
+
+        // Technical Skills
+        addSectionHeading('Technical Skills');
+        addBullet('Programming Languages: Python, Java, PHP, TypeScript, JavaScript, HTML5, CSS3, SQL');
+        addBullet('Frameworks & Libraries: FastAPI, React, Tailwind CSS, SQLAlchemy, Requests, BeautifulSoup, Tkinter, Cryptography (Fernet), python-docx');
+        addBullet('Databases & Tools: PostgreSQL, MySQL, Git, GitHub, Vite, REST APIs, JWT Authentication');
+        addBullet('Core Concepts: Data Structures & Algorithms (DSA), OOP, Role-Based Access Control (RBAC), Web Scraping, Responsive Web Design');
+
+        // Experience
+        addSectionHeading('Experience & Training');
+        addEntryHeader('Front-End Development Trainee & Intern — SkillDarpan', 'Dec 2025 – Jan 2026');
+        addBullet('Completed an intensive offline training and internship program focused on responsive frontend web development using HTML5, CSS3, and JavaScript.');
+
+        // Projects
+        addSectionHeading('Projects');
+        addEntryHeader('JanSetu – End-to-End Civic Problem-to-Resolution Platform', 'Tejas India Hackathon | 2026');
+        addWrappedText('Tech Stack: Python, FastAPI, React, TypeScript, Tailwind CSS, PostgreSQL, SQLAlchemy, JWT', 9, 'italic', [71, 85, 105]);
+        addBullet('Built an end-to-end civic-tech workflow platform with Team Tech Solutions at Tejas India Hackathon 2026, connecting citizens, field members, government officials, and contractors across a 9-stage resolution lifecycle.');
+        addBullet('Implemented RBAC across five user roles, GPS-tagged complaint reporting, configurable SLA/escalation rules, and immutable audit logging.');
+
+        addEntryHeader('Medi Saarthi – Public Health Kiosk System', 'Smart India Hackathon (SIH) | Sep 2026');
+        addBullet('Designed and pitched an accessible public health kiosk solution for Team Medi Saarthi targeting a Ministry of Ayush problem statement, featuring ABHA login integration.');
+
+        addEntryHeader('Personal Portfolio Website', '2026');
+        addBullet('Engineered a responsive, single-file personal portfolio architecture showcasing software projects, verified certifications, and interactive skill breakdowns.');
+
+        // Certifications
+        addSectionHeading('Certifications');
+        addBullet('Python for Automation Training — Spoken Tutorial, IIT Bombay (Score: 98.00%, ID: 4067605IHO, Dec 2026)');
+        addBullet('CSS Training — Spoken Tutorial, IIT Bombay (Score: 97.50%, ID: 406760506P, May 2026)');
+        addBullet('Python 3.4.3 Training — Spoken Tutorial, IIT Bombay (Score: 90.00%, ID: 4067605AML, Dec 2025)');
+        addBullet('Java Training — Spoken Tutorial, IIT Bombay (Score: 87.50%, ID: 4067605H8X, May 2026)');
+        addBullet('PHP and MySQL Training — Spoken Tutorial, IIT Bombay (Score: 87.50%, ID: 4067605VYY, Dec 2026)');
+        addBullet('Soft Skills (Elite Certification, 12-Week Course) — NPTEL, IIT Roorkee (Score: 82%, ID: NPTEL26HS193S262002429, Jul–Oct 2026)');
+        addBullet('Introduction to Generative AI Studio — Simplilearn SkillUp (Powered by Google Cloud, ID: 9621301, Dec 2025)');
+
+        doc.save('Prashant_Kumar_Singh_Resume.pdf');
+        showToast('Downloaded Prashant_Kumar_Singh_Resume.pdf!');
+      } catch (err) {
+        showToast('Generating PDF — please try again in a moment.');
+      }
+    };
+
+    // 12. INITIALIZE PAGE
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderProjects('all');
+    renderCertifications('all');
+  </script>
+</body>
+</html>
