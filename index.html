@@ -1184,5 +1184,73 @@
     renderProjects('all');
     renderCertifications('all');
   </script>
+
+  <script>
+  (function () {
+    const canvas = document.getElementById('heroCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width, height, shapes = [];
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    }
+
+    function initShapes() {
+      shapes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        size: 6 + Math.random() * 14,
+        sides: [3, 4, 6][Math.floor(Math.random() * 3)],
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.01,
+        color: ['rgba(34,211,238,0.22)', 'rgba(129,140,248,0.22)', 'rgba(52,211,153,0.18)'][Math.floor(Math.random() * 3)]
+      }));
+    }
+
+    function drawPolygon(x, y, radius, sides, angle, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const theta = (i / sides) * Math.PI * 2;
+        const px = Math.cos(theta) * radius;
+        const py = Math.sin(theta) * radius;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of shapes) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.angle += s.spin;
+        if (s.x < -30) s.x = width + 30;
+        if (s.x > width + 30) s.x = -30;
+        if (s.y < -30) s.y = height + 30;
+        if (s.y > height + 30) s.y = -30;
+        drawPolygon(s.x, s.y, s.size, s.sides, s.angle, s.color);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => { resize(); initShapes(); });
+    resize();
+    initShapes();
+    animate();
+  })();
+</script>
+
+  
 </body>
 </html>
